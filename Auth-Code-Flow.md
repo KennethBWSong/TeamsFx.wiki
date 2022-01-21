@@ -124,3 +124,6 @@ If you are working on a existing project and want to use the latest TeamsFx tool
 1. How to solve the error: "If you see "AADSTS50011: The reply URL specified in the request does not match the reply URLs configured for the application", in the popup window, you may be using unmatched version for TeamsFx SDK (version >= 0.5.0) and Teams Toolkit (version < 3.3.0) or cli (version < 0.11.0)."
 
      This error may occur when you are using out-of-date toolkit or cli to provision a latest project. You need to upgrade your toolkit or cli to latest version and provision the project again to run this app.
+
+1. How to sole the error: "simpleAuthEndpoint in configuration is invalid".
+      This error may occur when you are using out-of-date SDK on a up-to-date project. You need to upgrade the SDK version to version >= 0.5.0.
