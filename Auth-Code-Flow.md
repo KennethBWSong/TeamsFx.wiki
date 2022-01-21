@@ -126,4 +126,5 @@ If you are working on a existing project and want to use the latest TeamsFx tool
      This error may occur when you are using out-of-date toolkit or cli to provision a latest project. You need to upgrade your toolkit or cli to latest version and provision the project again to run this app.
 
 1. How to sole the error: "simpleAuthEndpoint in configuration is invalid".
-      This error may occur when you are using out-of-date SDK on a up-to-date project. You need to upgrade the SDK version to version >= 0.5.0.
+     
+     This error may occur when you are using out-of-date SDK on a up-to-date project. You need to upgrade the SDK version to version >= 0.5.0.
