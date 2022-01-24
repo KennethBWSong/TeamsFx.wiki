@@ -112,7 +112,7 @@ If you are working on a existing project and want to use the latest SDK, please 
 
 ## FAQ
 
-### How to solve the error: "Found auth code in response. Auth code is not support for current version of SDK. Please refer to the help link for how to fix the issue: https://aka.ms/teamsfx-auth-code-flow.".
+### How to solve the error: "Found auth code in response. Auth code is not support for current version of SDK.".
 
   This error may occur when you are working with project created using Teams Toolkit 3.3.0 or later on a project that not using Auth Code Flow with PKCE. Please refer to [Migrate](#migrate) for how to update your project, or you can simply downgrade your SDK version to `^0.4.0`.
 
