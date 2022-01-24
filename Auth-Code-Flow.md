@@ -60,7 +60,7 @@ TeamsFx SDK uses [msal-browser](https://www.npmjs.com/package/@azure/msal-browse
 
    5. TeamsFx SDK will get the response from auth-end page, and will:
       1. If response is empty or can not parse to JSON object, will return error.
-      2. If "code" exists in the response, will return error. You can check [here](#how-to-solve-the-error-found-auth-code-in-response-auth-code-is-not-support-for-current-version-of-sdk-please-refer-to-the-help-link-for-how-to-fix-the-issue-httpsakamsteamsfx-auth-code-flow) for detail.
+      2. If "code" exists in the response, will return error. You can check [here](#how-to-solve-the-error-found-auth-code-in-response-auth-code-is-not-support-for-current-version-of-sdk) for detail.
       3. If "sessionStorage" exists in the response, will set the key value pairs to the session storage.
 
    After that, the login flow has been completed. You can call the following command to get the graph client.
