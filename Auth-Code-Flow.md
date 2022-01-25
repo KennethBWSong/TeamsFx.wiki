@@ -1,12 +1,12 @@
-***This doc is for extension version >= 3.3.0, cli version >= 0.11.0 and SDK version >= 0.5.0.***
+***This doc is for Teams Toolkit version >= 3.3.0, TeamsFx CLI version >= 0.11.0 and TeamsFx SDK version >= 0.5.0.***
 
-***If you are facing with errors with old projects or SDK, please go to the [Migrate](#migrate) or [FAQ](#faq) for solutions.***
+***If you are facing errors with old projects or SDK, please go to the [Migrate](#migrate) or [FAQ](#faq) for solutions.***
 
 ## What is Auth Code Flow with PKCE
 
-*You can find more detail about Auth Code Flow on Microsoft Identity Platform [here](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow).*
+*You can find more detail about Auth Code Flow on [Microsoft Identity Platform](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow).*
 
-The OAuth 2.0 authorization code grant can be for authentication and authorization in most application types, including web applications, single-page applications, and natively installed applications. You can use the OAuth 2.0 authorization code flow to securely acquire access tokens and refresh tokens for your applications, which can be used to access resources that are secured by an authorization server. The refresh token allows the client to acquire new access (and refresh) tokens once the access token expires, typically after one hour.
+The OAuth 2.0 authorization code grant can be used for authentication and authorization in most application types, including web applications, single-page applications, and natively installed applications. You can use the OAuth 2.0 authorization code flow to securely acquire access tokens and refresh tokens for your applications, which can be used to access resources that are secured by an authorization server. The refresh token allows the client to acquire new access (and refresh) tokens once the access token expires, typically after one hour.
 
 ## Technical Detail
 
@@ -78,9 +78,9 @@ TeamsFx SDK uses [msal-browser](https://www.npmjs.com/package/@azure/msal-browse
 
 If you are working on a existing project and want to use the latest SDK, please follow the steps below to migrate your project.
 
-*Existing projects is supported on New Teams Toolkit and TeamsFx Cli.*
+*Existing projects is supported on New Teams Toolkit and TeamsFx CLI.*
 
-1. Install latest Teams Toolkit or cli.
+1. Install latest Teams Toolkit or TeamsFx CLI.
    
 2. Remove Simple Auth Plugin from Active Plugins
    
@@ -104,7 +104,7 @@ If you are working on a existing project and want to use the latest SDK, please 
 
 5. For remote, you need to provision and deploy your project. For local debug, you can run local debug directly. After that, the app should work using Auth Code Flow with PKCE.
 
-    When provision or local-debug, TeamsFx toolkit or cli will add a new type "Single Page Application" to the redirect uri of your Azure AD app. The rediect uri of the type will be:
+    During provision or local-debug, Teams Toolkit or TeamsFx CLI will add a new type "Single Page Application" to the Redirect URI of your Azure AD app. The Redirect URI of the type will be:
     ```
     ${frontendEndpoint}/blank-auth-end.html
     ${frontendEndpoint}/auth-end.html?clientId=${clientId}
@@ -114,12 +114,12 @@ If you are working on a existing project and want to use the latest SDK, please 
 
 ### How to solve the error: "Found auth code in response. Auth code is not support for current version of SDK.".
 
-  This error may occur when you are working with project created using Teams Toolkit 3.3.0 or later on a project that not using Auth Code Flow with PKCE. Please refer to [Migrate](#migrate) for how to update your project, or you can simply downgrade your SDK version to `^0.4.0`.
+  This error may occur when you are working with project created using Teams Toolkit 3.3.0 or later on a project that not using Auth Code Flow with PKCE. Perhaps the project is created by earlier version of Teams Toolkit. Please refer to [Migrate](#migrate) for how to update your project, or you can simply downgrade your SDK version to `^0.4.0`.
 
 ### How to solve the error: "If you see "AADSTS50011: The reply URL specified in the request does not match the reply URLs configured for the application", in the popup window, you may be using unmatched version for TeamsFx SDK (version >= 0.5.0) and Teams Toolkit (version < 3.3.0) or cli (version < 0.11.0)."
 
-  This error may occur when you are using toolkit earlier than 3.3.0 or cli earlier than 0.11.0 to provision a project created using Teams Toolkit 3.3.0 or later which is using SDK 0.5.0 or later. You need to upgrade your toolkit or cli to latest version and provision the project again to run this app.
+  This error may occur when you are using Teams Toolkit version earlier than 3.3.0 or TeamsFx CLI version earlier than 0.11.0 to provision a project created by Teams Toolkit 3.3.0 or later which is using SDK 0.5.0 or later. You need to upgrade your Teams Toolkit or TeamsFx CLI to latest version. Provision the project again before you run the app.
 
-### How to sole the error: "simpleAuthEndpoint in configuration is invalid".
+### How to solve the error: "simpleAuthEndpoint in configuration is invalid".
      
-  This error may occur when you are using SDK eariler than 0.5.0 on a up-to-date project created using Teams Toolkit 3.3.0 or later. You need to upgrade the SDK version to version >= 0.5.0.
+  This error may occur when you are using TeamsFx SDK version eariler than 0.5.0 on an up-to-date project created by Teams Toolkit version 3.3.0 or later. You need to upgrade the SDK version to >= 0.5.0.
