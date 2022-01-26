@@ -2,17 +2,20 @@
 
 ***If you are facing errors with old projects or SDK, please go to the [Migrate](#migrate) or [FAQ](#faq) for solutions.***
 
-## What is Auth Code Flow with PKCE
+## Overview
 
-*You can find more detail about Auth Code Flow on [Microsoft Identity Platform](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow).*
+To access user information protected by Azure Active Directory and to access data from services like Facebook and Twitter, the app establishes a trusted connection with those providers. If the app uses Microsoft Graph APIs in the user scope, authenticate the user to retrieve the appropriate authentication tokens.
 
-The OAuth 2.0 authorization code grant can be used for authentication and authorization in most application types, including web applications, single-page applications, and natively installed applications. You can use the OAuth 2.0 authorization code flow to securely acquire access tokens and refresh tokens for your applications, which can be used to access resources that are secured by an authorization server. The refresh token allows the client to acquire new access (and refresh) tokens once the access token expires, typically after one hour.
+Microsoft Teams provides general [authentication flow](https://docs.microsoft.com/en-us/microsoftteams/platform/tabs/how-to/authentication/auth-flow-tab) for Teams Tab apps to login users. The sequence chart below shows how the authentication flow works in a Teams Tab app.
 
-## Technical Detail
+![sequence chart](https://docs.microsoft.com/en-us/microsoftteams/platform/assets/images/authentication/tab_auth_sequence_diagram.png)
 
-*This part is only for projects with Tab capability.*
 
-TeamsFx SDK uses [msal-browser](https://www.npmjs.com/package/@azure/msal-browser) for Auth Code Flow with PKCE authentication. 
+## How Authentication Flow works in TeamsFx Tab template
+
+In TeamsFx Tab template, we leverage the Authentication Flow for Teams Tab app and [AAD Auth Code Flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow) to provide user login exerience in Teams Tab apps. The template provides a simple Teams Tab that can get user login information.
+
+Latest TeamsFx SDK uses [msal-browser](https://www.npmjs.com/package/@azure/msal-browser) for Auth Code Flow with PKCE authentication. 
 
 1. Login Flow
 
@@ -74,7 +77,7 @@ TeamsFx SDK uses [msal-browser](https://www.npmjs.com/package/@azure/msal-browse
    When get token flow is triggered, Teams SDK will first try to use msal to check whether Access Token exists in session storage. Here msal will handle the scenario that the token exists and is expired. If succeeded, return Access Token. If failed to get Access Token from session storage, Teams SDK will try to use msal to launch silent SSO. If succeeded, return Access Token. If failed in silent SSO, you need to trigger the login flow to get Access Token.
 
 
-## Migrate
+## How to migrate from SDK version earlier than 0.5.0 to latest SDK
 
 If you are working on a existing project and want to use the latest SDK, please follow the steps below to migrate your project.
 
