@@ -90,7 +90,7 @@ Open a terminal, navigate to `/tabs` and execute: `npm install @microsoft/teamsf
       simpleAuthEndpoint: process.env.REACT_APP_TEAMSFX_ENDPOINT,
       ```
 
-6. Remove Simple Auth bicep files
+6. Remove Simple Auth bicep files and resources
     * Remove `templates/azure/provision/simpleAuth.bicep`
     * Remove `templates/azure/teamsFx/simpleAuth.bicep`
     * Remove the following lines from `templates/azure/provision.bicep`:
@@ -123,6 +123,10 @@ Open a terminal, navigate to `/tabs` and execute: `npm install @microsoft/teamsf
           }
         }
         ```
+    * If the project has been provisioned, please follow the steps to remove Simple Auth Service for all environments:
+      * Open `.fx/states.${environment name}.json`, note the value of `resourceGroupName` which is the resource group name.
+      * Open Azure Portal and find the resource group according to the resource group name noted in the previous step.
+      * Delete the App Service and App Service Plan with suffix `simpleAuth`
 
 7. Remove `teamsfx: auth start` task from `task.json`
     * Open `.vscode/task.json` and remove the following line:
