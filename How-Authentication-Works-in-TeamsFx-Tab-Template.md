@@ -127,6 +127,8 @@ Open a terminal, navigate to `/tabs` and execute: `npm install @microsoft/teamsf
       * Open `.fx/states.${environment name}.json`, note the value of `resourceGroupName` which is the resource group name.
       * Open Azure Portal and find the resource group according to the resource group name noted in the previous step.
       * Delete the App Service and App Service Plan with suffix `simpleAuth`.
+        
+        *Note: If you have customized the name of your app service or app service plan, please delete the corresponding resource.*
 
 7. Remove `teamsfx: auth start` task from `task.json`
     * Open `.vscode/task.json` and remove the following line:
