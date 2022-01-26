@@ -22,7 +22,7 @@ Latest TeamsFx SDK uses [msal-browser](https://www.npmjs.com/package/@azure/msal
 1. In the Teams Tab app, add the following code to trigger the login flow: `await credential.login(scope);`
 > Note
 * You need to add the following code to create a new TeamsUserCredential instance: `const credential = new TeamsUserCredential();`
-* Due to the [limitation](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-js-initializing-client-applications#single-instance-and-configuration) of msal, multiple instances of `TeamsUserCredential` is not recommended.**
+* Due to the [limitation](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-js-initializing-client-applications#single-instance-and-configuration) of msal, multiple instances of `TeamsUserCredential` is not recommended.
 
 2. TeamsFx SDK will pop up a window and navigate to auth-start.html under `tabs/public` in your project. 
 TeamsFx SDK will by default read `REACT_APP_START_LOGIN_PAGE_URL` from env as the endpoint of auth-start.html. You can customize your endpoint by updating `initiateLoginEndpoint` under `authentication` in `loadConfiguration()` in [useTeamsFx.js](https://github.com/OfficeDev/TeamsFx/blob/main/templates/tab/js/default/src/components/sample/lib/useTeamsFx.js) or [useTeamsFx.ts](https://github.com/OfficeDev/TeamsFx/blob/main/templates/tab/ts/default/src/components/sample/lib/useTeamsFx.ts). 
@@ -81,7 +81,47 @@ Open a terminal, navigate to `/tabs` and execute: `npm install @microsoft/teamsf
       * For TypeScript: [auth-start.html](https://github.com/OfficeDev/TeamsFx/blob/main/templates/tab/ts/default/public/auth-start.html) and [auth-end.html](https://github.com/OfficeDev/TeamsFx/blob/main/templates/tab/ts/default/public/auth-end.html).
     * Open `tabs/public`, replace current `auth-start.html` and `auth-end.html` with the new OAuth prompt page.
 
-5. To deploy your changes to Azure, you need to provision and deploy your project. For local debug, you can run local debug directly. After that, the app should work using Auth Code Flow with PKCE.
+5. Update `useTeamsFx` file.
+    * Locate the new `useTeamsFx` file:
+      * For JavaScript: [useTeamsFx.js](https://github.com/OfficeDev/TeamsFx/blob/main/templates/tab/js/default/src/components/sample/lib/useTeamsFx.js)
+      * For Typescript: [useTeamsFx.ts](https://github.com/OfficeDev/TeamsFx/blob/main/templates/tab/ts/default/src/components/sample/lib/useTeamsFx.ts)
+    * Open `tabs/src/components/sample/lib`, replace current `useTeamsFx` file with the new `useTeamsFx` file.
+
+6. Remove Simple Auth bicep files
+    * Remove `templates/azure/provision/simpleAuth.bicep`
+    * Remove `templates/azure/teamsFx/simpleAuth.bicep`
+    * Remove the following lines from `templates/azure/provision.bicep`:
+        ```
+        // Resources for Simple Auth
+        module simpleAuthProvision './provision/simpleAuth.bicep' = {
+          name: 'simpleAuthProvision'
+          params: {
+            provisionParameters: provisionParameters
+            userAssignedIdentityId: userAssignedIdentityProvision.outputs.identityResourceId
+          }
+        }
+
+        output simpleAuthOutput object = {
+          teamsFxPluginId: 'fx-resource-simple-auth'
+          endpoint: simpleAuthProvision.outputs.endpoint
+          webAppResourceId: simpleAuthProvision.outputs.webAppResourceId
+        }
+        ```
+    * Remove the following lines from `templates/azure/config.bicep`:
+        ```
+        var simpleAuthCurrentAppSettings = list('${provisionOutputs.simpleAuthOutput.value.webAppResourceId}/config/appsettings', '2021-02-01').properties
+
+        module teamsFxSimpleAuthConfig './teamsFx/simpleAuth.bicep' = {
+          name: 'addTeamsFxSimpleAuthConfiguration'
+          params: {
+            provisionParameters: provisionParameters
+            provisionOutputs: provisionOutputs
+            currentAppSettings: simpleAuthCurrentAppSettings
+          }
+        }
+        ```
+
+7. To deploy your changes to Azure, you need to provision and deploy your project. For local debug, you can run local debug directly. After that, the app should work using Auth Code Flow with PKCE.
 During provision or local debug, Teams Toolkit or TeamsFx CLI will add a new type "Single Page Application" to the Redirect URI of your Azure AD app. The Redirect URI of the type will be:
     ```
     ${frontendEndpoint}/blank-auth-end.html
